@@ -2,9 +2,8 @@ name: Update YouTube Videos
 
 on:
   schedule:
-    # ดึงอัปเดตอัตโนมัติทุก 6 ชั่วโมง
     - cron: '0 */6 * * *'
-  workflow_dispatch: # กดสั่งรันเองได้ทุกเมื่อ
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -18,39 +17,41 @@ jobs:
 
       - name: Fetch YouTube RSS and build youtube-data.js
         run: |
-          node -e '
-            const https = require("https");
-            const fs = require("fs");
-            const channelId = "UC9j3Fl0tRoVuwna-9UB0Rpw";
-            const url = `https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`;
+          python3 -c '
+          import urllib.request, xml.etree.ElementTree as ET, json
+          from datetime import datetime
 
-            https.get(url, (res) => {
-              let xml = "";
-              res.on("data", chunk => xml += chunk);
-              res.on("end", () => {
-                const entries = xml.split("<entry>").slice(1, 7);
-                const videos = entries.map(entry => {
-                  const id = (entry.match(/<yt:videoId>(.*?)<\/yt:videoId>/) || [])[1] || "";
-                  const rawTitle = (entry.match(/<title>(.*?)<\/title>/) || [])[1] || "วิดีโอใหม่จาก GOLFNVKHRAP";
-                  const title = rawTitle.replace(/&amp;/g, "&").replace(/&quot;/g, "\"").replace(/&#39;/g, "\x27");
-                  const pub = (entry.match(/<published>(.*?)<\/published>/) || [])[1] || "";
-                  const dateText = pub
-                    ? "เผยแพร่ " + new Date(pub).toLocaleDateString("th-TH", { day: "numeric", month: "short", year: "numeric" })
-                    : "YouTube";
+          url = "https://www.youtube.com/feeds/videos.xml?channel_id=UC9j3Fl0tRoVuwna-9UB0Rpw"
+          req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+          xml_data = urllib.request.urlopen(req, timeout=15).read()
 
-                  return {
-                    title,
-                    link: `https://www.youtube.com/watch?v=${id}`,
-                    thumb: `https://i.ytimg.com/vi/${id}/mqdefault.jpg`,
-                    dateText
-                  };
-                });
+          root = ET.fromstring(xml_data)
+          ns = {"atom": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
+          months = ["", "ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."]
 
-                if (videos.length > 0) {
-                  fs.writeFileSync("youtube-data.js", "const YOUTUBE_VIDEOS = " + JSON.stringify(videos, null, 2) + ";\n");
-                }
-              });
-            });
+          videos = []
+          for entry in root.findall("atom:entry", ns)[:6]:
+              vid_el = entry.find("yt:videoId", ns)
+              title_el = entry.find("atom:title", ns)
+              pub_el = entry.find("atom:published", ns)
+              if vid_el is None:
+                  continue
+              vid = vid_el.text
+              title = title_el.text if title_el is not None else "วิดีโอใหม่จาก GOLFNVKHRAP"
+              date_text = "YouTube"
+              if pub_el is not None and pub_el.text:
+                  dt = datetime.fromisoformat(pub_el.text.replace("Z", "+00:00"))
+                  date_text = f"เผยแพร่ {dt.day} {months[dt.month]} {dt.year + 543}"
+              videos.append({
+                  "title": title,
+                  "link": f"https://www.youtube.com/watch?v={vid}",
+                  "thumb": f"https://i.ytimg.com/vi/{vid}/mqdefault.jpg",
+                  "dateText": date_text
+              })
+
+          if videos:
+              with open("youtube-data.js", "w", encoding="utf-8") as f:
+                  f.write("const YOUTUBE_VIDEOS = " + json.dumps(videos, ensure_ascii=False, indent=2) + ";\n")
           '
 
       - name: Commit updated youtube-data.js
