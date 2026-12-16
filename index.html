@@ -1,368 +1,229 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Support & Links</title>
-    <!-- ฟอนต์ภาษาไทยสไตล์มินิมอล -->
-    <link href="https://googleapis.com" rel="stylesheet">
-    <style>
-        :root {
-            --bg-color: #f7f7f5;
-            --card-bg: #ffffff;
-            --text-main: #18181b;
-            --text-muted: #71717a;
-            --border-color: #e4e4e7;
-            --accent-color: #18181b;
-            --accent-hover: #3f3f46;
-            --success-color: #16a34a;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: 'IBM Plex Sans Thai', sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            padding: 24px 16px;
-        }
-
-        .container {
-            background: var(--card-bg);
-            max-width: 440px;
-            width: 100%;
-            padding: 40px 32px;
-            border-radius: 24px;
-            border: 1px solid var(--border-color);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.04);
-            text-align: center;
-        }
-
-        .logo-wrapper {
-            position: relative;
-            display: inline-block;
-            margin-bottom: 18px;
-        }
-
-        .logo {
-            width: 96px;
-            height: 96px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 1px solid var(--border-color);
-            padding: 3px;
-            background: #fff;
-        }
-
-        h1 {
-            font-size: 22px;
-            font-weight: 600;
-            letter-spacing: -0.02em;
-            margin-bottom: 8px;
-        }
-
-        .bio {
-            font-size: 14px;
-            color: var(--text-muted);
-            line-height: 1.6;
-            margin-bottom: 24px;
-            font-weight: 300;
-        }
-
-        /* ส่วนปุ่มลิงก์โซเชียลมีเดีย */
-        .social-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            margin-bottom: 28px;
-        }
-
-        .social-link {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            text-decoration: none;
-            color: var(--text-main);
-            background-color: #fafafa;
-            border: 1px solid var(--border-color);
-            padding: 12px 18px;
-            border-radius: 12px;
-            font-size: 14px;
-            font-weight: 500;
-            transition: all 0.2s ease;
-        }
-
-        .social-link:hover {
-            background-color: var(--accent-color);
-            color: #ffffff;
-            border-color: var(--accent-color);
-            transform: translateY(-2px);
-        }
-
-        .social-link span.arrow {
-            font-size: 12px;
-            opacity: 0.5;
-            transition: transform 0.2s ease;
-        }
-
-        .social-link:hover span.arrow {
-            opacity: 1;
-            transform: translateX(3px);
-        }
-
-        /* เส้นคั่นบางๆ */
-        .divider {
-            height: 1px;
-            background-color: var(--border-color);
-            margin: 24px 0;
-            position: relative;
-        }
-
-        .divider span {
-            background: var(--card-bg);
-            padding: 0 12px;
-            font-size: 12px;
-            color: var(--text-muted);
-            position: relative;
-            top: -9px;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-        }
-
-        /* แท็บสลับช่องทางรับเงิน */
-        .tabs {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            background-color: #f4f4f5;
-            padding: 4px;
-            border-radius: 12px;
-            margin-bottom: 20px;
-        }
-
-        .tab-btn {
-            border: none;
-            background: transparent;
-            padding: 10px;
-            font-family: 'IBM Plex Sans Thai', sans-serif;
-            font-size: 13px;
-            font-weight: 500;
-            color: var(--text-muted);
-            border-radius: 9px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .tab-btn.active {
-            background-color: #ffffff;
-            color: var(--text-main);
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
-        }
-
-        .tab-content {
-            display: none;
-            animation: fadeIn 0.3s ease;
-        }
-
-        .tab-content.active {
-            display: block;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(4px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* กล่อง QR Code */
-        .qr-wrapper {
-            background: #fafafa;
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 20px;
-        }
-
-        .qr-img {
-            max-width: 200px;
-            width: 100%;
-            border-radius: 10px;
-            display: block;
-            margin: 0 auto 12px auto;
-        }
-
-        .qr-caption {
-            font-size: 12px;
-            color: var(--text-muted);
-        }
-
-        /* กล่องข้อมูลธนาคาร */
-        .bank-card {
-            background: #fafafa;
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 20px;
-            text-align: left;
-        }
-
-        .bank-row {
-            margin-bottom: 12px;
-        }
-
-        .bank-row:last-child {
-            margin-bottom: 0;
-        }
-
-        .bank-label {
-            font-size: 12px;
-            color: var(--text-muted);
-            display: block;
-            margin-bottom: 2px;
-        }
-
-        .bank-value {
-            font-size: 15px;
-            font-weight: 500;
-        }
-
-        .account-flex {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .copy-btn {
-            background-color: var(--accent-color);
-            color: #ffffff;
-            border: none;
-            padding: 7px 14px;
-            border-radius: 8px;
-            font-family: 'IBM Plex Sans Thai', sans-serif;
-            font-size: 12px;
-            font-weight: 500;
-            cursor: pointer;
-            transition: background-color 0.2s ease;
-        }
-
-        .copy-btn:hover {
-            background-color: var(--accent-hover);
-        }
-
-        .copy-btn.copied {
-            background-color: var(--success-color);
-        }
-
-        .footer {
-            margin-top: 28px;
-            font-size: 12px;
-            color: var(--text-muted);
-            font-weight: 300;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GOLFNVKHRAP — Official Hub & Mod Archive</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
-<body>
+<body id="top">
 
-<div class="container">
-    <!-- รูปโปรไฟล์ -->
-    <div class="logo-wrapper">
-        <img src="logo.png" alt="Profile Logo" class="logo">
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-mark">
+          <img src="logo.png" alt="Logo" onerror="this.style.display='none'; this.parentElement.textContent='G';" />
+        </span>
+        <span>GOLFNVKHRAP</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="เมนู">☰</button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="mods.html" class="nav-link">Mod แปลไทย</a>
+        <a href="donate.html" class="nav-link">Donate</a>
+        <a href="https://www.youtube.com/channel/UC9j3Fl0tRoVuwna-9UB0Rpw" target="_blank" rel="noopener" class="btn-outline-red">
+          YOUTUBE <span class="arrow">→</span>
+        </a>
+      </nav>
     </div>
+  </header>
 
-    <!-- ชื่อช่องและคำอธิบาย -->
-    <h1>ชื่อช่องของคุณ</h1>
-    <p class="bio">ขอบคุณที่ติดตามและเป็นกำลังใจให้กันเสมอมา<br>สามารถติดตามผลงานและสนับสนุนได้ผ่านช่องทางด้านล่าง</p>
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-kicker">THE GOLFNVKHRAP ARCHIVE</div>
+    <div class="hero-quote-mark">“</div>
+    <h1 class="hero-title">
+      Crafting immersive stories, Thai localizations, and custom mods for the community.
+    </h1>
+    <p class="hero-subtitle">
+      พื้นที่รวบรวมผลงานคลิปวิดีโอ แพ็กแปลภาษาไทย ม็อดเกม และเครื่องมือต่าง ๆ ที่ตั้งใจสร้างขึ้นมาแบ่งปันทุกคน
+    </p>
+    <div class="hero-author">GOLFNVKHRAP</div>
 
-    <!-- ลิงก์ช่องทางต่างๆ (เปลี่ยน # เป็นลิงก์จริงของคุณ) -->
-    <div class="social-grid">
-        <a href="#" target="_blank" class="social-link">
-            <span>YouTube</span>
-            <span class="arrow">↗</span>
-        </a>
-        <a href="#" target="_blank" class="social-link">
-            <span>TikTok</span>
-            <span class="arrow">↗</span>
-        </a>
-        <a href="#" target="_blank" class="social-link">
-            <span>Facebook</span>
-            <span class="arrow">↗</span>
-        </a>
-        <a href="#" target="_blank" class="social-link">
-            <span>Instagram</span>
-            <span class="arrow">↗</span>
-        </a>
-        <a href="#" target="_blank" class="social-link">
-            <span>Discord Community</span>
-            <span class="arrow">↗</span>
-        </a>
-    </div>
+    <a href="#latest-videos" class="btn-outline-red">
+      EXPLORE LATEST <span class="arrow">→</span>
+    </a>
 
-    <div class="divider">
-        <span>Support</span>
-    </div>
+    <div class="scroll-hint">เลื่อนลงเพื่อดูอัปเดตล่าสุด</div>
+  </section>
 
-    <!-- ปุ่มสลับช่องทางรับโดเนท -->
-    <div class="tabs">
-        <button class="tab-btn active" onclick="switchTab('qr', this)">PromptPay QR</button>
-        <button class="tab-btn" onclick="switchTab('bank', this)">บัญชีธนาคาร</button>
-    </div>
-
-    <!-- แท็บที่ 1: QR Code -->
-    <div id="tab-qr" class="tab-content active">
-        <div class="qr-wrapper">
-            <img src="promptpay.jpg" alt="PromptPay QR Code" class="qr-img">
-            <p class="qr-caption">สแกนผ่านแอปธนาคารได้ทุกธนาคาร</p>
+  <!-- Section 1: Latest YouTube Videos -->
+  <section id="latest-videos" class="section-block">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">LATEST UPLOADS</div>
+          <h2 class="section-heading">Latest on YouTube</h2>
+          <p class="section-sub">อัปเดตคลิปล่าสุดจากช่อง GOLFNVKHRAP</p>
         </div>
-    </div>
+        <a href="https://www.youtube.com/channel/UC9j3Fl0tRoVuwna-9UB0Rpw" target="_blank" rel="noopener" class="btn-outline-red">
+          ดูทั้งหมดบนช่อง <span class="arrow">→</span>
+        </a>
+      </div>
 
-    <!-- แท็บที่ 2: เลขบัญชีธนาคาร -->
-    <div id="tab-bank" class="tab-content">
-        <div class="bank-card">
-            <div class="bank-row">
-                <span class="bank-label">ธนาคาร</span>
-                <span class="bank-value">ธนาคารกสิกรไทย (KBank)</span>
+      <div class="grid-3">
+        <!-- Video Card 1 -->
+        <a href="https://www.youtube.com/channel/UC9j3Fl0tRoVuwna-9UB0Rpw" target="_blank" rel="noopener" class="editorial-card">
+          <div class="card-thumb">
+            <span class="card-badge">LATEST</span>
+            <!-- แนะนำให้เปลี่ยน src เป็น URL ปกคลิปจริง หรือรูปในโฟลเดอร์ เช่น thumb1.jpg -->
+            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80" alt="YouTube Video 1" />
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">รีวิวและสอนติดตั้งม็อดภาษาไทย Stardew Valley 1.6+ ฉบับสมบูรณ์</h3>
+            <p class="card-desc">แนะนำการลง SMAPI พร้อมแพ็กแปลภาษาไทยที่อ่านง่ายและรองรับม็อดเสริมยอดนิยม</p>
+            <div class="card-meta">
+              <span>YouTube • Gaming</span>
+              <span>อัปเดตล่าสุด</span>
             </div>
-            <div class="bank-row">
-                <span class="bank-label">เลขที่บัญชี</span>
-                <div class="account-flex">
-                    <span class="bank-value">123-4-56789-0</span>
-                    <button id="copy-btn" class="copy-btn" onclick="copyAccount()">คัดลอก</button>
-                </div>
+          </div>
+        </a>
+
+        <!-- Video Card 2 -->
+        <a href="https://www.youtube.com/channel/UC9j3Fl0tRoVuwna-9UB0Rpw" target="_blank" rel="noopener" class="editorial-card">
+          <div class="card-thumb">
+            <span class="card-badge">MOD SHOWCASE</span>
+            <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80" alt="YouTube Video 2" />
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">เจาะลึกเบื้องหลังการพัฒนา Mod และระบบคำสั่งในเกม</h3>
+            <p class="card-desc">พามาดูวิธีการสร้างม็อดด้วย C# และเทคนิคการปรับแต่งตัวเกมให้เล่นสนุกยิ่งขึ้น</p>
+            <div class="card-meta">
+              <span>YouTube • Dev Log</span>
+              <span>แนะนำ</span>
             </div>
-            <div class="bank-row">
-                <span class="bank-label">ชื่อบัญชี</span>
-                <span class="bank-value">นาย/นางสาว ชื่อ-นามสกุล ของคุณ</span>
+          </div>
+        </a>
+
+        <!-- Video Card 3 -->
+        <a href="https://www.youtube.com/channel/UC9j3Fl0tRoVuwna-9UB0Rpw" target="_blank" rel="noopener" class="editorial-card">
+          <div class="card-thumb">
+            <span class="card-badge">HIGHLIGHT</span>
+            <img src="https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=800&q=80" alt="YouTube Video 3" />
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">รวมโมเมนต์สุดปั่นและเนื้อเรื่องน่าติดตามในซีรีส์ล่าสุด</h3>
+            <p class="card-desc">สรุปเหตุการณ์สำคัญและไฮไลต์เด่นประจำสัปดาห์ที่หลายคนไม่ควรพลาด</p>
+            <div class="card-meta">
+              <span>YouTube • Series</span>
+              <span>ยอดนิยม</span>
             </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Featured Topics on This Website -->
+  <section class="section-block">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">FEATURED HUB</div>
+          <h2 class="section-heading">หัวข้อที่น่าสนใจในเว็บไซต์</h2>
+          <p class="section-sub">เลือกเข้าชมหมวดหมู่หลักที่รวบรวมไว้ให้ใช้งานได้ทันที</p>
         </div>
+      </div>
+
+      <div class="grid-2">
+        <a href="mods.html" class="editorial-card">
+          <div class="card-body">
+            <div class="eyebrow">TRANSLATION & TOOLS</div>
+            <h3 class="card-title" style="font-size: 1.25rem;">คลัง Mod แปลไทย & ผลงานพัฒนา</h3>
+            <p class="card-desc">
+              ดาวน์โหลดแพ็กแปลภาษาไทย Stardew Valley ม็อดเสริมที่พัฒนาเอง พร้อมคู่มือการติดตั้งและบันทึกการอัปเดตเวอร์ชันล่าสุด
+            </p>
+            <div class="card-meta">
+              <span>เข้าสู่หน้า Mod แปลไทย</span>
+              <span style="color: var(--accent-red-bright);">เปิดดู →</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="donate.html" class="editorial-card">
+          <div class="card-body">
+            <div class="eyebrow">SUPPORT THE CREATOR</div>
+            <h3 class="card-title" style="font-size: 1.25rem;">สนับสนุนผลงาน & ค่ากาแฟ (Donate)</h3>
+            <p class="card-desc">
+              ร่วมเป็นส่วนหนึ่งในการสนับสนุนการแปลม็อด ทำคลิป และพัฒนาเครื่องมือใหม่ๆ ผ่านช่องทาง PromptPay หรือโอนบัญชีธนาคาร
+            </p>
+            <div class="card-meta">
+              <span>เข้าสู่หน้า Donate</span>
+              <span style="color: var(--accent-red-bright);">สนับสนุน →</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-left">
+          <div class="footer-brand">
+            <span class="brand-mark">G</span>
+            <span>GOLFNVKHRAP</span>
+          </div>
+          <p class="footer-manifesto">
+            เพราะความสนุกของการเล่นเกมและการสร้างสรรค์ไม่มีขีดจำกัด<br />
+            เราจึงตั้งใจแปลและพัฒนาผลงานเพื่อให้คอมมูนิตี้เข้าถึงได้ง่ายขึ้น<br />
+            ขอบคุณทุกการติดตามและกำลังใจที่มีให้กันเสมอมา
+          </p>
+
+          <!-- Social Media Square Buttons -->
+          <div class="social-square-row">
+            <!-- YouTube -->
+            <a href="https://www.youtube.com/channel/UC9j3Fl0tRoVuwna-9UB0Rpw" target="_blank" rel="noopener" class="social-square" aria-label="YouTube" title="YouTube">
+              <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+            </a>
+            <!-- Discord -->
+            <a href="https://discord.com" target="_blank" rel="noopener" class="social-square" aria-label="Discord" title="Discord">
+              <svg viewBox="0 0 24 24"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3c-.2.4-.5.9-.6 1.3a18.3 18.3 0 0 0-5.6 0A12.6 12.6 0 0 0 8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9.1-.2 13.7.2 18.2a20 20 0 0 0 6.1 3.1c.5-.7.9-1.4 1.3-2.2-.7-.3-1.4-.6-2-.1l.5-.4a14.2 14.2 0 0 0 11.8 0l.5.4c-.6.4-1.3.7-2 1 .4.8.8 1.5 1.3 2.2a20 20 0 0 0 6.1-3.1c.5-5.2-.8-9.8-3.5-13.8zM8.5 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm7 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg>
+            </a>
+            <!-- Facebook -->
+            <a href="https://facebook.com" target="_blank" rel="noopener" class="social-square" aria-label="Facebook" title="Facebook">
+              <svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.5 9.9v-7H7.9V12h2.6V9.8c0-2.6 1.5-4 3.9-4 1.1 0 2.3.2 2.3.2v2.5h-1.3c-1.3 0-1.7.8-1.7 1.6V12h2.9l-.5 2.9h-2.4v7A10 10 0 0 0 22 12z"/></svg>
+            </a>
+            <!-- GitHub -->
+            <a href="https://github.com" target="_blank" rel="noopener" class="social-square" aria-label="GitHub" title="GitHub">
+              <svg viewBox="0 0 24 24"><path d="M12 .5A12 12 0 0 0 0 12.6c0 5.4 3.4 9.9 8.2 11.5.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.9 1.3 1.9 1.3 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.4-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.3 11.3 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 24 12.6 12 12 0 0 0 12 .5z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-right">
+          <a href="https://www.youtube.com/channel/UC9j3Fl0tRoVuwna-9UB0Rpw" target="_blank" rel="noopener" class="btn-outline-red">
+            YOUTUBE CHANNEL <span class="arrow">→</span>
+          </a>
+          <nav class="footer-nav">
+            <a href="index.html">Home</a>
+            <a href="mods.html">Mod แปลไทย</a>
+            <a href="donate.html">Donate</a>
+          </nav>
+          <a href="mailto:contact@golfnvkhrap.example" class="btn-outline-red">
+            ✉ ติดต่องาน
+          </a>
+        </div>
+      </div>
     </div>
 
-    <div class="footer">
-        การสนับสนุนเป็นไปโดยสมัครใจ ขอบคุณครับ
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>© 2026 GOLFNVKHRAP - ALL RIGHTS RESERVED</span>
+        <a href="#top" class="back-to-top">กลับขึ้นบน <span>↑</span></a>
+      </div>
     </div>
-</div>
+  </footer>
 
-<script>
-    // ระบบสลับแท็บ
-    function switchTab(tabName, element) {
-        document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
-        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-        document.getElementById('tab-' + tabName).classList.add('active');
-        element.classList.add('active');
-}
-// ระบบคัดลอกเลขบัญชีแบบเปลี่ยนสีปุ่ม
-function copyAccount() {
-const accountNumber = "1234567890"; // ใส่เลขบัญชีแบบไม่มีขีดตรงนี้
-const btn = document.getElementById("copy-btn");
-navigator.clipboard.writeText(accountNumber).then(() => {
-btn.innerText = "คัดลอกแล้ว ✓";
-btn.classList.add("copied");
-setTimeout(() => {
-btn.innerText = "คัดลอก";
-btn.classList.remove("copied");
-}, 2000);
-});
-}
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  </script>
+</body>
+</html>
