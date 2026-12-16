@@ -3,133 +3,180 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mod แปลไทย & ผลงาน — GOLFNVKHRAP</title>
+  <title>คลังม็อด (Mods Archive) — GOLFNVKHRAP</title>
   <link rel="stylesheet" href="style.css" />
 </head>
-<body id="top">
+<body>
 
+  <!-- Navbar -->
   <header class="navbar">
     <div class="container nav-inner">
-      <a href="index.html" class="brand-logo">
-        <span class="brand-mark">G</span>
+      <a href="index.html" class="brand">
+        <span class="brand-avatar">
+          <img src="logo.png" alt="Logo" onerror="this.style.display='none'; this.parentElement.textContent='G';" />
+        </span>
         <span>GOLFNVKHRAP</span>
       </a>
 
-      <button class="menu-toggle" id="menuToggle" aria-label="เมนู">☰</button>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="เปิดเมนู">☰</button>
 
-      <nav class="nav-links" id="navLinks">
-        <a href="index.html" class="nav-link">Home</a>
-        <a href="mods.html" class="nav-link active">Mod แปลไทย</a>
-        <a href="donate.html" class="nav-link">Donate</a>
-        <a href="https://www.youtube.com/channel/UC9j3Fl0tRoVuwna-9UB0Rpw" target="_blank" rel="noopener" class="btn-outline-red">
-          YOUTUBE <span class="arrow">→</span>
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link">หน้าหลัก</a>
+        <a href="mods.html" class="nav-link active">คลังม็อด (Mods)</a>
+        <a href="donate.html" class="nav-link">Donate สนับสนุน</a>
+        <a href="https://www.youtube.com/channel/UC9j3Fl0tRoVuwna-9UB0Rpw" target="_blank" rel="noopener" class="btn-primary">
+          YouTube Channel
         </a>
       </nav>
     </div>
   </header>
 
-  <main class="section-block" style="border-top: none;">
+  <!-- Main Content -->
+  <main class="section" style="border-bottom: none;">
     <div class="container">
-      <div class="section-header">
+      <div class="section-top">
         <div>
-          <div class="eyebrow">MODS & LOCALIZATION</div>
-          <h1 class="section-heading">Mod แปลไทย & ผลงานพัฒนา</h1>
-          <p class="section-sub">รวมแพ็กแปลภาษาไทยและม็อดสำหรับ Stardew Valley 1.6+ พร้อมลิงก์ดาวน์โหลด</p>
+          <h1 class="section-title">คลังม็อด & แพ็กแปลไทย (Mods Repository)</h1>
+          <p class="section-subtitle">รวมม็อดทั้งหมดที่พัฒนาและแปลภาษาไทยโดย GOLFNVKHRAP</p>
         </div>
       </div>
 
-      <!-- Category Filter -->
-      <div class="filter-bar">
-        <button class="filter-btn active" data-filter="all">ทั้งหมด</button>
-        <button class="filter-btn" data-filter="thai">แพ็กแปลไทย</button>
-        <button class="filter-btn" data-filter="custom">ม็อดพัฒนาเอง</button>
+      <!-- Nexus-style Filter & Search Bar -->
+      <div class="nexus-toolbar">
+        <div class="filter-tabs" id="filterTabs">
+          <button class="tab-btn active" data-cat="all">ทั้งหมด</button>
+          <button class="tab-btn" data-cat="thai-pack">แพ็กแปลภาษาไทย</button>
+          <button class="tab-btn" data-cat="custom-mod">ม็อดพัฒนาเอง</button>
+        </div>
+
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="ค้นหาชื่อม็อด หรือคำอธิบาย..." />
+        </div>
       </div>
 
-      <div class="grid-3" id="modGrid">
-        <!-- Mod 1 -->
-        <article class="editorial-card" data-category="thai">
-          <div class="card-thumb">
-            <span class="card-badge">THAI PACK • v1.6+</span>
-            <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80" alt="Mod 1" />
-          </div>
-          <div class="card-body">
-            <h3 class="card-title">Stardew Valley Thai Translation Pack</h3>
-            <p class="card-desc">แพ็กแปลภาษาไทยสำนวนอ่านลื่นไหล ครอบคลุมเนื้อหาหลักและอัปเดตล่าสุด</p>
-            <div class="card-meta">
-              <span>เวอร์ชัน 1.6.15</span>
-              <a href="#" style="color: var(--accent-red-bright);">ดาวน์โหลด ↗</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Mod 2 -->
-        <article class="editorial-card" data-category="custom">
-          <div class="card-thumb">
-            <span class="card-badge">SMAPI MOD</span>
-            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80" alt="Mod 2" />
-          </div>
-          <div class="card-body">
-            <h3 class="card-title">ChatConsole Commands</h3>
-            <p class="card-desc">ม็อดพิมพ์คำสั่งจัดการเกมผ่านช่องแชทโดยตรง ไม่ต้องสลับหน้าต่างไปพิมพ์ใน SMAPI Console</p>
-            <div class="card-meta">
-              <span>C# • SMAPI 4.4+</span>
-              <a href="#" style="color: var(--accent-red-bright);">ดาวน์โหลด ↗</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Mod 3 -->
-        <article class="editorial-card" data-category="thai">
-          <div class="card-thumb">
-            <span class="card-badge">EXPANSION THAI</span>
-            <img src="https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?auto=format&fit=crop&w=800&q=80" alt="Mod 3" />
-          </div>
-          <div class="card-body">
-            <h3 class="card-title">ม็อดเสริมยอดนิยม (ฉบับแปลไทย)</h3>
-            <p class="card-desc">รวมไฟล์แปลไทยสำหรับม็อดขยายเนื้อเรื่อง NPC และไอเทมเสริมต่างๆ</p>
-            <div class="card-meta">
-              <span>Content Patcher</span>
-              <a href="#" style="color: var(--accent-red-bright);">ดาวน์โหลด ↗</a>
-            </div>
-          </div>
-        </article>
-      </div>
+      <!-- Mods Grid -->
+      <div class="grid-3" id="modsListGrid"></div>
     </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-bottom" style="border-top: none;">
-      <div class="container footer-bottom-inner">
-        <span>© 2026 GOLFNVKHRAP - ALL RIGHTS RESERVED</span>
-        <a href="#top" class="back-to-top">กลับขึ้นบน <span>↑</span></a>
+  <!-- Mod Details Modal -->
+  <div class="modal-backdrop" id="modModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <div id="modalCategory" class="card-category"></div>
+          <h3 id="modalTitle" style="font-size: 1.2rem;"></h3>
+        </div>
+        <button class="modal-close" id="closeModModal">✕</button>
+      </div>
+      <div style="display: flex; gap: 16px; font-size: 0.82rem; color: var(--text-gray); margin-bottom: 14px;">
+        <span id="modalVersion"></span>
+        <span id="modalUpdated"></span>
+        <span id="modalSize"></span>
+      </div>
+      <p id="modalDesc" style="font-size: 0.92rem; color: var(--text-white); margin-bottom: 16px; font-weight: 300;"></p>
+      <div style="background: var(--bg-body); padding: 12px 14px; border-radius: 6px; border: 1px solid var(--border-color); margin-bottom: 20px;">
+        <div style="font-size: 0.78rem; color: var(--text-gray);">สิ่งที่ต้องติดตั้งก่อน (Requirements):</div>
+        <div id="modalReq" style="font-size: 0.88rem; margin-top: 2px;"></div>
+      </div>
+      <div style="display: flex; gap: 10px;">
+        <a id="modalDownloadBtn" href="#" target="_blank" rel="noopener" class="btn-primary" style="flex: 1;">ดาวน์โหลดไฟล์ม็อด</a>
+        <button id="closeModModalBtn" class="btn-outline">ปิด</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 GOLFNVKHRAP. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="index.html">หน้าหลัก</a>
+        <a href="mods.html">คลังม็อด</a>
+        <a href="donate.html">Donate</a>
       </div>
     </div>
   </footer>
 
+  <script src="mods-data.js"></script>
   <script>
-    const menuToggle = document.getElementById('menuToggle');
-    const navLinks = document.getElementById('navLinks');
-    menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+    document.getElementById('mobileToggle').addEventListener('click', () => {
+      document.getElementById('navMenu').classList.toggle('open');
+    });
 
-    // Filter Logic
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const cards = document.querySelectorAll('#modGrid .editorial-card');
+    const modsGrid = document.getElementById('modsListGrid');
+    const searchInput = document.getElementById('searchInput');
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    let currentCategory = 'all';
 
-    filterBtns.forEach(btn => {
+    function renderMods() {
+      const keyword = searchInput.value.trim().toLowerCase();
+      const filtered = MODS_DATA.filter(mod => {
+        const matchCat = currentCategory === 'all' || mod.category === currentCategory;
+        const matchText = mod.title.toLowerCase().includes(keyword) || mod.shortDesc.toLowerCase().includes(keyword);
+        return matchCat && matchText;
+      });
+
+      if (filtered.length === 0) {
+        modsGrid.innerHTML = `<p style="color: var(--text-gray); grid-column: 1 / -1;">ไม่พบม็อดที่ตรงกับคำค้นหา</p>`;
+        return;
+      }
+
+      modsGrid.innerHTML = filtered.map(mod => `
+        <article class="card">
+          <div class="card-cover">
+            <span class="badge ${mod.badgeColor}">${mod.badgeText}</span>
+            <img src="${mod.thumbnail}" alt="${mod.title}" />
+          </div>
+          <div class="card-content">
+            <div class="card-category">${mod.categoryLabel}</div>
+            <h3 class="card-title">${mod.title}</h3>
+            <p class="card-excerpt">${mod.shortDesc}</p>
+            <div class="card-stats">
+              <span>${mod.version} • ${mod.fileSize}</span>
+              <span>${mod.updatedAt}</span>
+            </div>
+            <div class="card-footer-actions">
+              <button class="btn-outline" onclick="openModDetails('${mod.id}')">รายละเอียด</button>
+              <a href="${mod.downloadUrl}" target="_blank" rel="noopener" class="btn-primary">ดาวน์โหลด</a>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    tabBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
+        tabBtns.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        const target = btn.getAttribute('data-filter');
-
-        cards.forEach(card => {
-          if (target === 'all' || card.getAttribute('data-category') === target) {
-            card.style.display = 'flex';
-          } else {
-            card.style.display = 'none';
-          }
-        });
+        currentCategory = btn.getAttribute('data-cat');
+        renderMods();
       });
     });
+
+    searchInput.addEventListener('input', renderMods);
+
+    // Modal Logic
+    const modModal = document.getElementById('modModal');
+    function openModDetails(id) {
+      const mod = MODS_DATA.find(m => m.id === id);
+      if (!mod) return;
+      document.getElementById('modalCategory').textContent = mod.categoryLabel;
+      document.getElementById('modalTitle').textContent = mod.title;
+      document.getElementById('modalVersion').textContent = `เวอร์ชัน: ${mod.version}`;
+      document.getElementById('modalUpdated').textContent = `อัปเดต: ${mod.updatedAt}`;
+      document.getElementById('modalSize').textContent = `ขนาด: ${mod.fileSize}`;
+      document.getElementById('modalDesc').textContent = mod.fullDesc;
+      document.getElementById('modalReq').textContent = mod.requirements;
+      document.getElementById('modalDownloadBtn').href = mod.downloadUrl;
+      modModal.classList.add('open');
+    }
+
+    document.getElementById('closeModModal').addEventListener('click', () => modModal.classList.remove('open'));
+    document.getElementById('closeModModalBtn').addEventListener('click', () => modModal.classList.remove('open'));
+    modModal.addEventListener('click', (e) => { if (e.target === modModal) modModal.classList.remove('open'); });
+
+    renderMods();
   </script>
 </body>
 </html>
