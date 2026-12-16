@@ -3,227 +3,203 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GOLFNVKHRAP — Official Hub & Mod Archive</title>
+  <title>GOLFNVKHRAP — คลังม็อด แปลไทย และช่องทางติดตาม</title>
   <link rel="stylesheet" href="style.css" />
 </head>
-<body id="top">
+<body>
 
   <!-- Navbar -->
   <header class="navbar">
     <div class="container nav-inner">
-      <a href="index.html" class="brand-logo">
-        <span class="brand-mark">
+      <a href="index.html" class="brand">
+        <span class="brand-avatar">
           <img src="logo.png" alt="Logo" onerror="this.style.display='none'; this.parentElement.textContent='G';" />
         </span>
         <span>GOLFNVKHRAP</span>
       </a>
 
-      <button class="menu-toggle" id="menuToggle" aria-label="เมนู">☰</button>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="เปิดเมนู">☰</button>
 
-      <nav class="nav-links" id="navLinks">
-        <a href="index.html" class="nav-link active">Home</a>
-        <a href="mods.html" class="nav-link">Mod แปลไทย</a>
-        <a href="donate.html" class="nav-link">Donate</a>
-        <a href="https://www.youtube.com/channel/UC9j3Fl0tRoVuwna-9UB0Rpw" target="_blank" rel="noopener" class="btn-outline-red">
-          YOUTUBE <span class="arrow">→</span>
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link active">หน้าหลัก</a>
+        <a href="mods.html" class="nav-link">คลังม็อด (Mods)</a>
+        <a href="donate.html" class="nav-link">Donate สนับสนุน</a>
+        <a href="https://www.youtube.com/channel/UC9j3Fl0tRoVuwna-9UB0Rpw" target="_blank" rel="noopener" class="btn-primary">
+          YouTube Channel
         </a>
       </nav>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="hero-kicker">THE GOLFNVKHRAP ARCHIVE</div>
-    <div class="hero-quote-mark">“</div>
-    <h1 class="hero-title">
-      Crafting immersive stories, Thai localizations, and custom mods for the community.
-    </h1>
-    <p class="hero-subtitle">
-      พื้นที่รวบรวมผลงานคลิปวิดีโอ แพ็กแปลภาษาไทย ม็อดเกม และเครื่องมือต่าง ๆ ที่ตั้งใจสร้างขึ้นมาแบ่งปันทุกคน
-    </p>
-    <div class="hero-author">GOLFNVKHRAP</div>
+  <!-- Hero Section & Social Channels -->
+  <section class="hero-section">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-tag">CREATOR & MODDER HUB</span>
+        <h1 class="hero-title">รวมผลงานม็อด แพ็กแปลไทย และคลิปวิดีโอล่าสุด</h1>
+        <p class="hero-desc">
+          ยินดีต้อนรับสู่เว็บไซต์หลักของ GOLFNVKHRAP พื้นที่รวบรวมม็อดเกม Stardew Valley แพ็กแปลภาษาไทย เครื่องมือพัฒนา และอัปเดตคลิปใหม่จากช่อง YouTube
+        </p>
+        <div class="hero-actions">
+          <a href="mods.html" class="btn-primary">ดูลิสม็อดทั้งหมด</a>
+          <a href="donate.html" class="btn-outline">สนับสนุนค่ากาแฟ (Donate)</a>
+        </div>
+      </div>
 
-    <a href="#latest-videos" class="btn-outline-red">
-      EXPLORE LATEST <span class="arrow">→</span>
-    </a>
+      <!-- Social Channels Box -->
+      <aside class="social-panel">
+        <div class="social-panel-title">ช่องทางการติดตาม & คอมมูนิตี้</div>
+        <div class="social-links-grid">
+          <a href="https://www.youtube.com/channel/UC9j3Fl0tRoVuwna-9UB0Rpw" target="_blank" rel="noopener" class="social-chip">
+            <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+            <span>YouTube</span>
+          </a>
 
-    <div class="scroll-hint">เลื่อนลงเพื่อดูอัปเดตล่าสุด</div>
+          <a href="https://discord.com" target="_blank" rel="noopener" class="social-chip">
+            <svg viewBox="0 0 24 24"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3c-.2.4-.5.9-.6 1.3a18.3 18.3 0 0 0-5.6 0A12.6 12.6 0 0 0 8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9.1-.2 13.7.2 18.2a20 20 0 0 0 6.1 3.1c.5-.7.9-1.4 1.3-2.2-.7-.3-1.4-.6-2-.1l.5-.4a14.2 14.2 0 0 0 11.8 0l.5.4c-.6.4-1.3.7-2 1 .4.8.8 1.5 1.3 2.2a20 20 0 0 0 6.1-3.1c.5-5.2-.8-9.8-3.5-13.8z"/></svg>
+            <span>Discord</span>
+          </a>
+
+          <a href="https://facebook.com" target="_blank" rel="noopener" class="social-chip">
+            <svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.5 9.9v-7H7.9V12h2.6V9.8c0-2.6 1.5-4 3.9-4 1.1 0 2.3.2 2.3.2v2.5h-1.3c-1.3 0-1.7.8-1.7 1.6V12h2.9l-.5 2.9h-2.4v7A10 10 0 0 0 22 12z"/></svg>
+            <span>Facebook</span>
+          </a>
+
+          <a href="https://github.com/golfnvkhrap" target="_blank" rel="noopener" class="social-chip">
+            <svg viewBox="0 0 24 24"><path d="M12 .5A12 12 0 0 0 0 12.6c0 5.4 3.4 9.9 8.2 11.5.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.9 1.3 1.9 1.3 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.4-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.3 11.3 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 24 12.6 12 12 0 0 0 12 .5z"/></svg>
+            <span>GitHub</span>
+          </a>
+        </div>
+      </aside>
+    </div>
   </section>
 
-  <!-- Section 1: Latest YouTube Videos -->
-  <section id="latest-videos" class="section-block">
+  <!-- Section 1: Latest YouTube Videos (เลื่อนอัตโนมัติจากขวาไปซ้าย) -->
+  <section class="section">
     <div class="container">
-      <div class="section-header">
+      <div class="section-top">
         <div>
-          <div class="eyebrow">LATEST UPLOADS</div>
-          <h2 class="section-heading">Latest on YouTube</h2>
-          <p class="section-sub">อัปเดตคลิปล่าสุดจากช่อง GOLFNVKHRAP</p>
+          <h2 class="section-title">คลิปล่าสุดบน YouTube</h2>
+          <p class="section-subtitle">อัปเดตวิดีโอใหม่ รีวิวม็อด และไกด์เกมจากช่อง GOLFNVKHRAP (ชี้ที่คลิปเพื่อหยุดเลื่อน)</p>
         </div>
-        <a href="https://www.youtube.com/channel/UC9j3Fl0tRoVuwna-9UB0Rpw" target="_blank" rel="noopener" class="btn-outline-red">
-          ดูทั้งหมดบนช่อง <span class="arrow">→</span>
+        <a href="https://www.youtube.com/channel/UC9j3Fl0tRoVuwna-9UB0Rpw" target="_blank" rel="noopener" class="btn-outline">
+          ไปที่ช่อง YouTube ↗
         </a>
       </div>
 
-      <div class="grid-3">
-        <!-- Video Card 1 -->
-        <a href="https://www.youtube.com/channel/UC9j3Fl0tRoVuwna-9UB0Rpw" target="_blank" rel="noopener" class="editorial-card">
-          <div class="card-thumb">
-            <span class="card-badge">LATEST</span>
-            <!-- แนะนำให้เปลี่ยน src เป็น URL ปกคลิปจริง หรือรูปในโฟลเดอร์ เช่น thumb1.jpg -->
-            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80" alt="YouTube Video 1" />
+      <div class="marquee-wrapper">
+        <div class="marquee-track" id="youtubeMarqueeTrack">
+          <div class="marquee-group" id="youtubeOriginalGroup">
+            <!-- ระบบ JavaScript ด้านล่างจะดึง 6 คลิปล่าสุดมาเติมตรงนี้อัตโนมัติ -->
           </div>
-          <div class="card-body">
-            <h3 class="card-title">รีวิวและสอนติดตั้งม็อดภาษาไทย Stardew Valley 1.6+ ฉบับสมบูรณ์</h3>
-            <p class="card-desc">แนะนำการลง SMAPI พร้อมแพ็กแปลภาษาไทยที่อ่านง่ายและรองรับม็อดเสริมยอดนิยม</p>
-            <div class="card-meta">
-              <span>YouTube • Gaming</span>
-              <span>อัปเดตล่าสุด</span>
-            </div>
-          </div>
-        </a>
-
-        <!-- Video Card 2 -->
-        <a href="https://www.youtube.com/channel/UC9j3Fl0tRoVuwna-9UB0Rpw" target="_blank" rel="noopener" class="editorial-card">
-          <div class="card-thumb">
-            <span class="card-badge">MOD SHOWCASE</span>
-            <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80" alt="YouTube Video 2" />
-          </div>
-          <div class="card-body">
-            <h3 class="card-title">เจาะลึกเบื้องหลังการพัฒนา Mod และระบบคำสั่งในเกม</h3>
-            <p class="card-desc">พามาดูวิธีการสร้างม็อดด้วย C# และเทคนิคการปรับแต่งตัวเกมให้เล่นสนุกยิ่งขึ้น</p>
-            <div class="card-meta">
-              <span>YouTube • Dev Log</span>
-              <span>แนะนำ</span>
-            </div>
-          </div>
-        </a>
-
-        <!-- Video Card 3 -->
-        <a href="https://www.youtube.com/channel/UC9j3Fl0tRoVuwna-9UB0Rpw" target="_blank" rel="noopener" class="editorial-card">
-          <div class="card-thumb">
-            <span class="card-badge">HIGHLIGHT</span>
-            <img src="https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=800&q=80" alt="YouTube Video 3" />
-          </div>
-          <div class="card-body">
-            <h3 class="card-title">รวมโมเมนต์สุดปั่นและเนื้อเรื่องน่าติดตามในซีรีส์ล่าสุด</h3>
-            <p class="card-desc">สรุปเหตุการณ์สำคัญและไฮไลต์เด่นประจำสัปดาห์ที่หลายคนไม่ควรพลาด</p>
-            <div class="card-meta">
-              <span>YouTube • Series</span>
-              <span>ยอดนิยม</span>
-            </div>
-          </div>
-        </a>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Section 2: Featured Topics on This Website -->
-  <section class="section-block">
+  <!-- Section 2: Featured Mods Preview (Auto-loaded from mods-data.js) -->
+  <section class="section" style="border-bottom: none;">
     <div class="container">
-      <div class="section-header">
+      <div class="section-top">
         <div>
-          <div class="eyebrow">FEATURED HUB</div>
-          <h2 class="section-heading">หัวข้อที่น่าสนใจในเว็บไซต์</h2>
-          <p class="section-sub">เลือกเข้าชมหมวดหมู่หลักที่รวบรวมไว้ให้ใช้งานได้ทันที</p>
+          <h2 class="section-title">ตัวอย่างม็อดแนะนำ</h2>
+          <p class="section-subtitle">ผลงานม็อดและแพ็กแปลภาษาไทยยอดนิยมจากคลัง</p>
         </div>
+        <a href="mods.html" class="btn-primary">ดูลิสม็อดทั้งหมด (แบบ Nexus) →</a>
       </div>
 
-      <div class="grid-2">
-        <a href="mods.html" class="editorial-card">
-          <div class="card-body">
-            <div class="eyebrow">TRANSLATION & TOOLS</div>
-            <h3 class="card-title" style="font-size: 1.25rem;">คลัง Mod แปลไทย & ผลงานพัฒนา</h3>
-            <p class="card-desc">
-              ดาวน์โหลดแพ็กแปลภาษาไทย Stardew Valley ม็อดเสริมที่พัฒนาเอง พร้อมคู่มือการติดตั้งและบันทึกการอัปเดตเวอร์ชันล่าสุด
-            </p>
-            <div class="card-meta">
-              <span>เข้าสู่หน้า Mod แปลไทย</span>
-              <span style="color: var(--accent-red-bright);">เปิดดู →</span>
-            </div>
-          </div>
-        </a>
-
-        <a href="donate.html" class="editorial-card">
-          <div class="card-body">
-            <div class="eyebrow">SUPPORT THE CREATOR</div>
-            <h3 class="card-title" style="font-size: 1.25rem;">สนับสนุนผลงาน & ค่ากาแฟ (Donate)</h3>
-            <p class="card-desc">
-              ร่วมเป็นส่วนหนึ่งในการสนับสนุนการแปลม็อด ทำคลิป และพัฒนาเครื่องมือใหม่ๆ ผ่านช่องทาง PromptPay หรือโอนบัญชีธนาคาร
-            </p>
-            <div class="card-meta">
-              <span>เข้าสู่หน้า Donate</span>
-              <span style="color: var(--accent-red-bright);">สนับสนุน →</span>
-            </div>
-          </div>
-        </a>
-      </div>
+      <div class="grid-3" id="featuredModsGrid"></div>
     </div>
   </section>
 
   <!-- Footer -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-top">
-        <div class="footer-left">
-          <div class="footer-brand">
-            <span class="brand-mark">G</span>
-            <span>GOLFNVKHRAP</span>
-          </div>
-          <p class="footer-manifesto">
-            เพราะความสนุกของการเล่นเกมและการสร้างสรรค์ไม่มีขีดจำกัด<br />
-            เราจึงตั้งใจแปลและพัฒนาผลงานเพื่อให้คอมมูนิตี้เข้าถึงได้ง่ายขึ้น<br />
-            ขอบคุณทุกการติดตามและกำลังใจที่มีให้กันเสมอมา
-          </p>
-
-          <!-- Social Media Square Buttons -->
-          <div class="social-square-row">
-            <!-- YouTube -->
-            <a href="https://www.youtube.com/channel/UC9j3Fl0tRoVuwna-9UB0Rpw" target="_blank" rel="noopener" class="social-square" aria-label="YouTube" title="YouTube">
-              <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
-            </a>
-            <!-- Discord -->
-            <a href="https://discord.com" target="_blank" rel="noopener" class="social-square" aria-label="Discord" title="Discord">
-              <svg viewBox="0 0 24 24"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3c-.2.4-.5.9-.6 1.3a18.3 18.3 0 0 0-5.6 0A12.6 12.6 0 0 0 8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9.1-.2 13.7.2 18.2a20 20 0 0 0 6.1 3.1c.5-.7.9-1.4 1.3-2.2-.7-.3-1.4-.6-2-.1l.5-.4a14.2 14.2 0 0 0 11.8 0l.5.4c-.6.4-1.3.7-2 1 .4.8.8 1.5 1.3 2.2a20 20 0 0 0 6.1-3.1c.5-5.2-.8-9.8-3.5-13.8zM8.5 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm7 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg>
-            </a>
-            <!-- Facebook -->
-            <a href="https://facebook.com" target="_blank" rel="noopener" class="social-square" aria-label="Facebook" title="Facebook">
-              <svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.5 9.9v-7H7.9V12h2.6V9.8c0-2.6 1.5-4 3.9-4 1.1 0 2.3.2 2.3.2v2.5h-1.3c-1.3 0-1.7.8-1.7 1.6V12h2.9l-.5 2.9h-2.4v7A10 10 0 0 0 22 12z"/></svg>
-            </a>
-            <!-- GitHub -->
-            <a href="https://github.com" target="_blank" rel="noopener" class="social-square" aria-label="GitHub" title="GitHub">
-              <svg viewBox="0 0 24 24"><path d="M12 .5A12 12 0 0 0 0 12.6c0 5.4 3.4 9.9 8.2 11.5.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.9 1.3 1.9 1.3 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.4-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.3 11.3 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 24 12.6 12 12 0 0 0 12 .5z"/></svg>
-            </a>
-          </div>
-        </div>
-
-        <div class="footer-right">
-          <a href="https://www.youtube.com/channel/UC9j3Fl0tRoVuwna-9UB0Rpw" target="_blank" rel="noopener" class="btn-outline-red">
-            YOUTUBE CHANNEL <span class="arrow">→</span>
-          </a>
-          <nav class="footer-nav">
-            <a href="index.html">Home</a>
-            <a href="mods.html">Mod แปลไทย</a>
-            <a href="donate.html">Donate</a>
-          </nav>
-          <a href="mailto:contact@golfnvkhrap.example" class="btn-outline-red">
-            ✉ ติดต่องาน
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <div class="container footer-bottom-inner">
-        <span>© 2026 GOLFNVKHRAP - ALL RIGHTS RESERVED</span>
-        <a href="#top" class="back-to-top">กลับขึ้นบน <span>↑</span></a>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 GOLFNVKHRAP. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="index.html">หน้าหลัก</a>
+        <a href="mods.html">คลังม็อด</a>
+        <a href="donate.html">Donate</a>
       </div>
     </div>
   </footer>
 
+<script src="mods-data.js"></script>
+  <script src="youtube-data.js"></script>
   <script>
-    const menuToggle = document.getElementById('menuToggle');
-    const navLinks = document.getElementById('navLinks');
-    menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+    // 1. Mobile Menu
+    document.getElementById('mobileToggle').addEventListener('click', () => {
+      document.getElementById('navMenu').classList.toggle('open');
+    });
+
+    // 2. แสดงตัวอย่างม็อดแนะนำจาก mods-data.js
+    const featuredContainer = document.getElementById('featuredModsGrid');
+    const featuredMods = MODS_DATA.filter(m => m.featured).slice(0, 3);
+
+    featuredContainer.innerHTML = featuredMods.map(mod => `
+      <article class="card">
+        <div class="card-cover">
+          <span class="badge ${mod.badgeColor}">${mod.badgeText}</span>
+          <img src="${mod.thumbnail}" alt="${mod.title}" />
+        </div>
+        <div class="card-content">
+          <div class="card-category">${mod.categoryLabel}</div>
+          <h3 class="card-title">${mod.title}</h3>
+          <p class="card-excerpt">${mod.shortDesc}</p>
+          <div class="card-stats">
+            <span>เวอร์ชัน ${mod.version}</span>
+            <span>อัปเดต ${mod.updatedAt}</span>
+          </div>
+          <div class="card-footer-actions">
+            <a href="mods.html" class="btn-outline">รายละเอียด</a>
+            <a href="${mod.downloadUrl}" target="_blank" rel="noopener" class="btn-primary">ดาวน์โหลด</a>
+          </div>
+        </div>
+      </article>
+    `).join('');
+
+    // 3. แสดงคลิปล่าสุดจาก youtube-data.js และเลื่อนจากขวาไปซ้าย
+    function renderMarqueeVideos(videos) {
+      const marqueeTrack = document.getElementById('youtubeMarqueeTrack');
+      const originalGroup = document.getElementById('youtubeOriginalGroup');
+      if (!marqueeTrack || !originalGroup || !videos || videos.length === 0) return;
+
+      const oldClone = marqueeTrack.querySelector('.marquee-clone');
+      if (oldClone) oldClone.remove();
+
+      originalGroup.innerHTML = videos.map((video, index) => {
+        const badgeHtml = index === 0
+          ? '<span class="badge blue">LATEST</span>'
+          : '<span class="badge">YOUTUBE</span>';
+
+        return `
+          <a href="${video.link}" target="_blank" rel="noopener" class="card">
+            <div class="card-cover">
+              ${badgeHtml}
+              <img src="${video.thumb}" alt="${video.title}" loading="lazy" />
+            </div>
+            <div class="card-content">
+              <div class="card-category">GOLFNVKHRAP • YouTube</div>
+              <h3 class="card-title">${video.title}</h3>
+              <div class="card-stats" style="margin-top: auto;">
+                <span>${video.dateText}</span>
+                <span>รับชมคลิป ↗</span>
+              </div>
+            </div>
+          </a>
+        `;
+      }).join('');
+
+      const cloneGroup = originalGroup.cloneNode(true);
+      cloneGroup.removeAttribute('id');
+      cloneGroup.classList.add('marquee-clone');
+      cloneGroup.setAttribute('aria-hidden', 'true');
+      marqueeTrack.appendChild(cloneGroup);
+    }
+
+    if (typeof YOUTUBE_VIDEOS !== 'undefined') {
+      renderMarqueeVideos(YOUTUBE_VIDEOS);
+    }
   </script>
 </body>
 </html>
