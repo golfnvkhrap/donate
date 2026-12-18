@@ -1,5 +1,11 @@
 const YOUTUBE_VIDEOS = [
   {
+    "title": "บอกลาชีวิตชาวไร่ สู่เมืองใหญ่! - รีวิว & สอนลง Mod Downtown Zuzu | Stardew Valley 1.6 ไทย | GNK",
+    "link": "https://www.youtube.com/watch?v=c_Lqp7f6psE",
+    "thumb": "https://i.ytimg.com/vi/c_Lqp7f6psE/mqdefault.jpg",
+    "dateText": "เผยแพร่ 18 ธ.ค. 2569"
+  },
+  {
     "title": "มือใหม่ต้องลง!! 10 Mod พื้นฐานที่ไม่โกงแต่ช่วยให้ชีวิตดีขึ้น | Stardew Valley 1.6 ไทย | GNK",
     "link": "https://www.youtube.com/watch?v=9-JlDls914A",
     "thumb": "https://i.ytimg.com/vi/9-JlDls914A/mqdefault.jpg",
@@ -28,11 +34,5 @@ const YOUTUBE_VIDEOS = [
     "link": "https://www.youtube.com/watch?v=14yAn-nEfzk",
     "thumb": "https://i.ytimg.com/vi/14yAn-nEfzk/mqdefault.jpg",
     "dateText": "เผยแพร่ 2 ธ.ค. 2569"
-  },
-  {
-    "title": "อัปเดตม็อดภาษาไทยและพากย์ไทย - แก้ปัญหาลงไม่ติด, ไม่มีเสียง ฯลฯ | Stardew Valley 1.6 | GNK",
-    "link": "https://www.youtube.com/watch?v=8w-VXfvVLCg",
-    "thumb": "https://i.ytimg.com/vi/8w-VXfvVLCg/mqdefault.jpg",
-    "dateText": "เผยแพร่ 27 พ.ย. 2569"
   }
 ];
